@@ -14,106 +14,90 @@ export default function handler(req, res) {
 <title>Instalar Oftabots</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: sans-serif; background: #F0F6FF; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 30px 16px; }
-.logo { font-size: 32px; margin-bottom: 6px; }
-h1 { color: #185FA5; font-size: 22px; margin-bottom: 4px; }
-.sub { color: #666; font-size: 14px; margin-bottom: 30px; }
-.card { background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 24px; width: 100%; max-width: 480px; margin-bottom: 16px; }
-.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.card-header span { font-size: 24px; }
-.card-header h2 { font-size: 16px; color: #185FA5; }
-.instruccion { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; }
-.bot-link { display: flex; align-items: center; justify-content: space-between; background: #F0F6FF; border: 1px solid #B5D4F4; border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
-.bot-info { display: flex; align-items: center; gap: 10px; }
-.bot-emoji { font-size: 20px; }
-.bot-nombre { font-size: 14px; font-weight: 500; color: #0C447C; }
-.bot-desc { font-size: 11px; color: #888; }
-.drag-hint { font-size: 11px; color: #185FA5; background: #E6F1FB; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
-.step { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
-.step-num { background: #185FA5; color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; margin-top: 1px; }
-.step-txt { font-size: 13px; color: #444; line-height: 1.5; }
-.footer { font-size: 12px; color: #aaa; margin-top: 10px; text-align: center; }
-a { color: #0C447C; text-decoration: none; }
-</style>
+body { font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #F4F7FB; color: #1F2937; min-height: 100vh; }
+.top { border-bottom: 1px solid #D8E2F0; }
+.top-in { max-width: 740px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+.logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #2B6FF3, #1ABCD8); display: flex; align-items: center; justify-content: center; }
+.logo svg { width: 18px; height: 18px; }
+.marca { font-size: 18px; font-weight: 700; color: #1F2937; }
+.wrap { max-width: 740px; margin: 0 auto; padding: 0 16px 40px; }
+h2.sec { font-size: 22px; font-weight: 700; color: #1F2937; margin: 8px 0 4px; }
+.sec-sub { font-size: 14px; color: #667085; margin-bottom: 16px; }
+.bot-link { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid #D8E2F0; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.bot-link.oculto { display: none; }
+.bot-btn { flex: 0 0 230px; text-align: center; padding: 11px 14px; border-radius: 10px; background: linear-gradient(90deg, #2B6FF3, #1ABCD8); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; cursor: grab; }
+.bot-btn:hover { filter: brightness(0.95); }
+.bot-desc { flex: 1; font-size: 14px; color: #667085; line-height: 1.45; }
+.pasos { margin-top: 34px; }
+.step { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #D8E2F0; border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.step-num { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2B6FF3, #1ABCD8); color: #fff; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-tit { font-size: 15px; font-weight: 700; color: #1F2937; }
+.step-txt { font-size: 14px; color: #667085; line-height: 1.5; margin-top: 2px; }
+.footer { font-size: 12px; color: #98A2B3; text-align: center; margin-top: 26px; }
+@media (max-width: 600px) { .bot-link { flex-wrap: wrap; } .bot-btn { flex: 1 1 100%; } </style>
 </head>
 <body>
-<div class="logo">\u{1f916}</div>
-<h1>Oftabots</h1>
-<p class="sub">Instala tus bots en la barra de marcadores</p>
+<div class="top"><div class="top-in">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+  <div class="marca">Oftabots</div>
+</div></div>
 
-<div class="card">
-  <div class="card-header"><span>\u{1f680}</span><h2>Tus Bots</h2></div>
-  <p class="instruccion">Arrastra cada bot a tu barra de marcadores:</p>
+<div class="wrap">
+  <div style="height: 26px"></div>
 
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f4cb}</span>
-      <div><div class="bot-nombre"><a id="link-historia" href="#">Inicio</a></div><div class="bot-desc">Abre historia clinica en cualquier sede</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
+  <h2 class="sec">Bots disponibles</h2>
+  <p class="sec-sub">Arrastra el botón azul de cada bot a tu barra de marcadores.</p>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-historia" href="#">Inicio</a>
+      <div class="bot-desc">Abre la historia clínica en cualquier sede</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-notas" href="#">Historia Clínica</a>
+      <div class="bot-desc">Nota de historia clínica oftalmológica</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-examenes" href="#">Exámenes</a>
+      <div class="bot-desc">Solicitud de exámenes</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-cirugia" href="#">Cirugía</a>
+      <div class="bot-desc">Prequirúrgicos y consentimiento informado</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-formulacion" href="#">Formulación</a>
+      <div class="bot-desc">Fórmula médica oftalmológica</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-notasqx" href="#">Descripción Quirúrgica</a>
+      <div class="bot-desc">Plantillas de descripción quirúrgica</div>
+    </div>
+    <div class="bot-link oculto">
+      <a class="bot-btn" id="link-inicioprocedimientos" href="#">Inicio Procedimientos</a>
+      <div class="bot-desc">Abre folio HC095 y prepara la historia clínica</div>
+    </div>
+    <div class="bot-link oculto">
+      <a class="bot-btn" id="link-procedimientos" href="#">Procedimientos</a>
+      <div class="bot-desc">Solicitud de procedimientos diagnósticos</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-productividad" href="#">Productividad</a>
+      <div class="bot-desc">Exporta el listado de pacientes a Sheets</div>
+    </div>
+    <div class="bot-link">
+      <a class="bot-btn" id="link-reportecitas" href="#">Reporte Citas</a>
+      <div class="bot-desc">Ingreso y reporte de citas asignadas por profesional</div>
+    </div>
+
+  <div class="pasos">
+    <h2 class="sec">Cómo funciona</h2>
+    <p class="sec-sub">Tres pasos, sin cambiar tu forma de trabajar.</p>
+    <div class="step"><div class="step-num">1</div><div><div class="step-tit">Muestra la barra de marcadores</div><div class="step-txt">En Chrome, presiona Ctrl + Shift + B para tenerla visible.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div><div class="step-tit">Arrastra cada bot</div><div class="step-txt">Toma el botón azul del bot y suéltalo en la barra de marcadores.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div><div class="step-tit">Úsalo en Dinámica</div><div class="step-txt">Con la historia abierta, haz clic en el marcador del bot que necesites.</div></div></div>
   </div>
 
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f4dd}</span>
-      <div><div class="bot-nombre"><a id="link-notas" href="#">Notas</a></div><div class="bot-desc">Historia Clinica Oftalmologica</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f52c}</span>
-      <div><div class="bot-nombre"><a id="link-examenes" href="#">Examenes</a></div><div class="bot-desc">Solicitud de examenes</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f52a}</span>
-      <div><div class="bot-nombre"><a id="link-cirugia" href="#">Cirugia</a></div><div class="bot-desc">Prequirurgicos y consentimiento</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f48a}</span>
-      <div><div class="bot-nombre"><a id="link-formulacion" href="#">Formulacion</a></div><div class="bot-desc">Formula medica oftalmologica</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">&#129658;</span>
-      <div><div class="bot-nombre"><a id="link-notasqx" href="#">Descripcion Quirurgica</a></div><div class="bot-desc">Plantillas de descripcion quirurgica</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f6e0}\ufe0f</span>
-      <div><div class="bot-nombre"><a id="link-inicioprocedimientos" href="#">Inicio Procedimientos</a></div><div class="bot-desc">Abre folio HC095 y prepara Historia Clinica</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f6e0}\ufe0f</span>
-      <div><div class="bot-nombre"><a id="link-procedimientos" href="#">Procedimientos</a></div><div class="bot-desc">Solicitud de procedimientos diagnosticos</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f4ca}</span>
-      <div><div class="bot-nombre"><a id="link-productividad" href="#">Productividad</a></div><div class="bot-desc">Exportar listado de pacientes a Sheets</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
-
-  <div class="bot-link">
-    <div class="bot-info"><span class="bot-emoji">\u{1f4c4}</span>
-      <div><div class="bot-nombre"><a id="link-reportecitas" href="#">Reporte Citas</a></div><div class="bot-desc">Login + reporte de citas asignadas por profesional</div></div>
-    </div><span class="drag-hint">\u2190 Arrastra</span>
-  </div>
+  <p class="footer">Oftabots 2026 · Solo para uso autorizado</p>
 </div>
-
-<div class="card">
-  <div class="card-header"><span>\u{1f4cb}</span><h2>Instrucciones</h2></div>
-  <div class="step"><div class="step-num">1</div><div class="step-txt">Asegurate de tener visible la <strong>barra de marcadores</strong> en Chrome (Ctrl + Shift + B)</div></div>
-  <div class="step"><div class="step-num">2</div><div class="step-txt">Arrastra cada bot desde aqui hasta la barra de marcadores</div></div>
-  <div class="step"><div class="step-num">3</div><div class="step-txt">Usalos directamente desde Dinamica</div></div>
-</div>
-
-<p class="footer">Oftabots 2026 - Solo para uso autorizado</p>
 
 <script>
 fetch('/api/bots').then(r=>r.json()).then(bots=>{
