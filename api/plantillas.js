@@ -135,6 +135,30 @@ async function escribir(req, res) {
         .eq('activo', true);
       if (e1) throw e1;
 
+      // Edición por id (permite renombrar y reemplazar el texto de una plantilla propia).
+      const idEditar = parseInt(b.id, 10) || null;
+      if (idEditar) {
+        const choque = (propias || []).find(p => p.nombre === nombrePl && p.id !== idEditar);
+        if (choque) {
+          return res.status(400).json({ ok: false, mensaje: 'Ya tienes una plantilla con ese nombre' });
+        }
+        const { data: act, error: eu } = await supabase
+          .schema('oftabots')
+          .from('plantillas')
+          .update({ nombre: nombrePl, texto, updated_at: new Date().toISOString() })
+          .eq('id', idEditar)
+          .eq('propietario', propietario)
+          .eq('tipo', tipo)
+          .eq('activo', true)
+          .select('id');
+        if (eu) throw eu;
+        if (!act || act.length === 0) {
+          return res.status(404).json({ ok: false, mensaje: 'No encontrada entre tus plantillas' });
+        }
+        limpiarCache(propietario);
+        return res.status(200).json({ ok: true });
+      }
+
       const existente = (propias || []).find(p => p.nombre === nombrePl);
       if (existente) {
         const { error } = await supabase
