@@ -49,7 +49,13 @@ export default async function handler(req, res) {
       return res.status(200).json({ autorizado: false, mensaje: 'Bot no incluido en tu licencia' });
     }
 
-    return res.status(200).json({ autorizado: true, nombre: usuario.nombre });
+    return res.status(200).json({
+      autorizado: true,
+      nombre: usuario.nombre,
+      firma: usuario.nombre_firma || null,
+      registro: usuario.registro_medico || null,
+      especialidad: usuario.especialidad || null
+    });
 
   } catch (error) {
     console.error(error);
